@@ -17,7 +17,7 @@ const SOCIALS = [
   {
     label: 'LinkedIn',
     handle: 'prasad-naikmoodbidri',
-    href: 'https://linkedin.com/in/prasad-naikmoodbidri',
+    href: 'https://linkedin.com/in/prasad-naik-moodbidri',
   },
   {
     label: 'LeetCode',
