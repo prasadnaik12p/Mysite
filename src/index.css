@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Dark Matte Asphalt & Brushed Gunmetal XSR 155 Palette */
+  --color-canvas: #0b0c0e;
+  --color-surface: #14161a;
+  --color-subtle: #1e2127;
+  --color-charcoal: #f3f1ec;
+  --color-graphite: #a4a8b0;
+  --color-steel: #6e737d;
+  --color-hairline: #272a31;
+  --color-heritage-red: #e04332;
+  --color-tach-amber: #d99b38;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-canvas: #f4f3ef;
+  --color-surface: #fffefa;
+  --color-subtle: #ebe9e3;
+  --color-charcoal: #1b1d21;
+  --color-graphite: #515761;
+  --color-steel: #6d737d;
+  --color-hairline: #d7d4cd;
+  --color-heritage-red: #b93629;
+  --color-tach-amber: #94600d;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-charcoal);
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-charcoal);
+    overflow-x: hidden;
+    background-image: radial-gradient(
+      circle at 50% 0%,
+      rgba(224, 67, 50, 0.06),
+      transparent 45%
+    );
+  }
+
+  .background-grid {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(164, 168, 176, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(164, 168, 176, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px, 40px 40px;
+  }
+
+  .pointer-glow {
+    position: fixed;
+    z-index: 9998;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        circle 260px at var(--pointer-x, -1000px) var(--pointer-y, -1000px),
+        rgba(224, 67, 50, 0.24),
+        rgba(224, 67, 50, 0.08) 45%,
+        transparent 100%
+      );
+    mix-blend-mode: screen;
+  }
+
+  html[data-theme='light'] .pointer-glow {
+    background-image:
+      radial-gradient(
+        circle 260px at var(--pointer-x, -1000px) var(--pointer-y, -1000px),
+        rgba(185, 54, 41, 0.2),
+        rgba(185, 54, 41, 0.07) 45%,
+        transparent 100%
+      );
+  }
+
+  html[data-theme='light'] .background-grid {
+    background-image:
+      linear-gradient(rgba(81, 87, 97, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(81, 87, 97, 0.09) 1px, transparent 1px);
+  }
+
+  ::selection {
+    background-color: var(--color-heritage-red);
+    color: #ffffff;
+  }
+}
+
+html.custom-cursor-enabled,
+html.custom-cursor-enabled * {
+  cursor: none !important;
+}
+
+main > section {
+  position: relative;
+  isolation: isolate;
+}
+
+main > section::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  content: "";
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+#hero::before {
+  background:
+    radial-gradient(ellipse at 82% 45%, rgba(224, 67, 50, 0.055), transparent 48%),
+    rgba(11, 12, 14, 0.94);
+}
+
+#about::before {
+  background:
+    radial-gradient(ellipse at 14% 32%, rgba(217, 155, 56, 0.06), transparent 44%),
+    rgba(20, 22, 26, 0.94);
+}
+
+#projects::before {
+  background:
+    radial-gradient(ellipse at 88% 28%, rgba(224, 67, 50, 0.055), transparent 42%),
+    rgba(11, 12, 14, 0.94);
+}
+
+#achievements::before {
+  background:
+    radial-gradient(ellipse at 16% 58%, rgba(217, 155, 56, 0.055), transparent 45%),
+    rgba(20, 22, 26, 0.94);
+}
+
+#experience::before {
+  background:
+    radial-gradient(ellipse at 78% 42%, rgba(110, 115, 125, 0.09), transparent 46%),
+    rgba(11, 12, 14, 0.94);
+}
+
+#contact::before {
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(217, 155, 56, 0.06), transparent 45%),
+    rgba(20, 22, 26, 0.94);
+}
+
+html[data-theme='light'] #hero::before,
+html[data-theme='light'] #projects::before,
+html[data-theme='light'] #experience::before {
+  background:
+    radial-gradient(ellipse at 82% 45%, rgba(185, 54, 41, 0.045), transparent 48%),
+    rgba(244, 243, 239, 0.94);
+}
+
+html[data-theme='light'] #about::before,
+html[data-theme='light'] #achievements::before,
+html[data-theme='light'] #contact::before {
+  background:
+    radial-gradient(ellipse at 14% 32%, rgba(148, 96, 13, 0.045), transparent 44%),
+    rgba(255, 254, 250, 0.94);
+}
+
+@layer base {
+  .project-card {
+    background-image: linear-gradient(135deg, #1d232c, #171a20 55%, #111317);
+  }
+
+  html[data-theme='light'] .project-card {
+    background-image: linear-gradient(135deg, #fffefa, #f8f7f2 55%, #eeece5);
+  }
+}
+
+/* Subtle XSR heritage twin-stripe accent rule */
+.heritage-stripe {
+  background: linear-gradient(
+    90deg,
+    var(--color-heritage-red) 0%,
+    var(--color-heritage-red) 68%,
+    transparent 68%,
+    transparent 74%,
+    var(--color-tach-amber) 74%,
+    var(--color-tach-amber) 100%
+  );
+}
